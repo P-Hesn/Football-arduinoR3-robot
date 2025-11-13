@@ -1,0 +1,67 @@
+// ----- Controle de Carro Bluetooth com Arduino + L298N -----
+// Pinos do Motor A (Esquerdo)
+#define enA 13
+#define in1 12
+#define in2 11
+
+// Pinos do Motor B (Direito)
+#define enB 8
+#define in3 10
+#define in4 9
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(enA, OUTPUT);
+  pinMode(enB, OUTPUT);
+  pinMode(in1, OUTPUT);
+  pinMode(in2, OUTPUT);
+  pinMode(in3, OUTPUT);
+  pinMode(in4, OUTPUT);
+
+  // Velocidade Inicial dos motores
+  analogWrite(enA, 128);
+  analogWrite(enB, 128);
+}
+
+void loop() {
+  if (Serial.available()) {
+    char cmd = Serial.read();
+
+    // F = Frente
+     if (cmd == 'F') {
+      digitalWrite(in1, HIGH);
+      digitalWrite(in2, LOW);
+      digitalWrite(in3, HIGH);
+      digitalWrite(in4, LOW);
+    }
+    // B = Ré
+    else if (cmd == 'B') {
+      digitalWrite(in1, LOW);
+      digitalWrite(in2, HIGH);
+      digitalWrite(in3, LOW);
+      digitalWrite(in4, HIGH);
+    }
+    // L = Esquerda
+    else if (cmd == 'L') {
+      digitalWrite(in1, LOW);
+      digitalWrite(in2, HIGH);
+      digitalWrite(in3, HIGH);
+      digitalWrite(in4, LOW);
+    }
+    // R = Direita
+    else if (cmd == 'R') {
+      digitalWrite(in1, HIGH);
+      digitalWrite(in2, LOW);
+      digitalWrite(in3, LOW);
+      digitalWrite(in4, HIGH);
+    }
+    // S = Parar
+    else if (cmd == 'S') {
+      digitalWrite(in1, LOW);
+      digitalWrite(in2, LOW);
+      digitalWrite(in3, LOW);
+      digitalWrite(in4, LOW);
+    }
+  }
+}
